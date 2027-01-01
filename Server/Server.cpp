@@ -7,6 +7,19 @@ constexpr int PORT = 8080; // port number.
 constexpr int BUFF_SIZE = 1024; // size of the buffers.
 constexpr int MAX_CONNECTIONS = 10; // max size of the connection queue at a time.
 
+/**
+ * Find in the request header the type of request made to the server.
+ */
+std::string get_method (std::string req) {
+    int last = req.find(" ");
+    return req.substr(0, last);
+}
+
+
+/**
+ * The server that handles multiple clients and provides a response.
+ * Proof of concept before implementing my future openCV streaming server.
+ */
 int main()
 {
     int server_fd = socket(AF_INET, SOCK_STREAM, 0); // af_int means ipv4,  // sock stream is passed in for tcp/ip protocol 
@@ -63,7 +76,10 @@ int main()
         
         std::cout << "Message from Client: " << buffer << std::endl;
         
-        // sending response to the client.
+        std::string request_method =  get_method(std::string(buffer));
+
+        std::cout << "Method requested: " << request_method << std::endl;
+        // sending response to the client, depending on the request given.
         std::string response = 
         "HTTP/1.1 200 OK\r\n" // http response header
         "Content-type:text/plane\r\n"

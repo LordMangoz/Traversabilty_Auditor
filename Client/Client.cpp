@@ -4,6 +4,11 @@
 #include <sys/socket.h>
 #include <cstring>
 
+
+/**
+*
+*
+*/
 int main(void)
 {
     int clientSocket = socket(AF_INET, SOCK_STREAM, 0);
